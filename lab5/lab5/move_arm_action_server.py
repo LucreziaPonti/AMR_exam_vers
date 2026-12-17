@@ -201,7 +201,10 @@ class MoveArmActionServer(Node):
         #     feedback.distance: math.dist([x, y, z] of current_pose.position, target_position)
         feedback.state = state
         feedback.current_pose = current_pose
-        feedback.distance = math.dist(current_pose.position, target_position)
+        feedback.distance = math.dist(
+            [current_pose.position.x, current_pose.position.y, current_pose.position.z],
+            target_position
+        )
 
         #  3. publish it: goal_handle.publish_feedback(feedback)
         goal_handle.publish_feedback(feedback)
