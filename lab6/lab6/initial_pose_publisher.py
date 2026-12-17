@@ -47,9 +47,9 @@ def main(args=None):
     #     z = sin(yaw / 2), w = cos(yaw / 2), with the yaw in radians (math.radians(yaw_deg))
     msg.pose.pose.position.x = x
     msg.pose.pose.position.y = y
-    msg.pose.pose.position.z = 0
-    msg.pose.pose.orientation.x = 0
-    msg.pose.pose.orientation.y = 0
+    msg.pose.pose.position.z = 0.0
+    msg.pose.pose.orientation.x = 0.0
+    msg.pose.pose.orientation.y = 0.0
     msg.pose.pose.orientation.z = math.sin(math.radians(yaw_deg) / 2.0)
     msg.pose.pose.orientation.w = math.cos(math.radians(yaw_deg) / 2.0)
     #  4. fill the variances on the diagonal of msg.pose.covariance (6x6, row-major:
@@ -59,7 +59,9 @@ def main(args=None):
     msg.pose.covariance[7] = std_xy**2 # var y
     msg.pose.covariance[35] = math.radians(std_yaw_deg)**2 # var yaw [rad^2]
     #  5. publish it with publisher.publish(msg), and log the initial pose
+    estimates.clear()
     publisher.publish(msg)
+    node.get_logger().info(f"Initial pose published: x={x:.2f} m, y={y:.2f} m, yaw={yaw_deg:.1f} deg")
 
     # Wait for the new estimate of AMCL
     start = node.get_clock().now()
